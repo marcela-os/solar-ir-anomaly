@@ -1,0 +1,43 @@
+[project]
+name = "solar-ir-anomaly"
+version = "0.1.0"
+description = "Thermal-image defect classification for solar PV modules (InfraredSolarModules dataset)"
+requires-python = ">=3.12"
+dependencies = [
+    "torch",
+    "torchvision",
+    "pandas",
+    "scikit-learn",
+    "matplotlib",
+    "pyyaml",
+    "mlflow",
+    "fastapi",
+    "uvicorn",
+    "python-multipart",
+    "pillow",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+    "httpx",
+    "jupyter",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

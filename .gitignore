@@ -218,3 +218,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# --- solar-ir-anomaly ---
+# dane i artefakty ML (poza gitem; reports/figures/ i tests/fixtures/ zostają w gicie)
+data/
+models/
+mlruns/
+
+# macOS
+.DS_Store
