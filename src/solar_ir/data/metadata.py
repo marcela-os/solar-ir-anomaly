@@ -4,7 +4,9 @@ Checks that the data is complete and correct."""
 
 import json
 from pathlib import Path
+
 import pandas as pd
+
 
 def load_metadata(raw_dir):
     """Load the metadata JSON and return it as a DataFrame."""
@@ -13,14 +15,19 @@ def load_metadata(raw_dir):
         meta = json.load(f)
     df = pd.DataFrame.from_dict(meta, orient="index")
     df = df.reset_index()
-    df = df.rename(columns={"index": "image_id", "image_filepath": "filepath", "anomaly_class": "label"})
+    df = df.rename(columns={
+        "index": "image_id", 
+        "image_filepath": "filepath", 
+        "anomaly_class": "label"
+        })
     df["filepath"] = df["filepath"].map(lambda p: str(raw_dir / p))
     return df
 
 def validate_metadata(df):
     """Check that the metadata is complete and correct."""
-    if df["label"].isna().sum() > 0 or (df["label"] == "").sum() > 0:
-        raise ValueError(f"Some labels are missing. {df.shape[0]} samples, {df['label'].nunique()} unique labels.")
+    empty_labels = df["label"].isna().sum() + (df["label"] == "").sum()
+    if empty_labels > 0:
+        raise ValueError(f"{empty_labels} labels are missing or empty.")
 
     if df["label"].nunique() != 12:
         raise ValueError(f"Invalid number of unique labels. {sorted(df['label'].unique())}")

@@ -6,12 +6,10 @@ and a metadata file. After extraction the target directory contains
 if the data is already present, nothing is downloaded again.
 """
 
-from pathlib import Path
-
+import shutil
 import urllib.request
 import zipfile
-import shutil
-
+from pathlib import Path
 
 DATASET_URL = "https://raw.githubusercontent.com/RaptorMaps/InfraredSolarModules/master/2020-02-14_InfraredSolarModules.zip"
 
@@ -27,9 +25,11 @@ def download_dataset(dest_dir):
     urllib.request.urlretrieve(DATASET_URL, zip_path)
     with zipfile.ZipFile(zip_path) as zf:
         zf.extractall(dest_dir)
-    shutil.move(dest_dir / "InfraredSolarModules" / "images", dest_dir / "images")
-    shutil.move(dest_dir / "InfraredSolarModules" / "module_metadata.json", dest_dir / "module_metadata.json")
-    shutil.rmtree(dest_dir / "InfraredSolarModules")
+
+    extracted = dest_dir / "InfraredSolarModules"
+    shutil.move(extracted / "images", dest_dir / "images")
+    shutil.move(extracted / "module_metadata.json", dest_dir / "module_metadata.json")
+    shutil.rmtree(extracted)
     shutil.rmtree(dest_dir / "__MACOSX")
     zip_path.unlink()
 
