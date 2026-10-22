@@ -1,6 +1,8 @@
 """Metadata for the solar IR dataset.
+
 Loads the metadata into a DataFrame.
-Checks that the data is complete and correct."""
+Checks that the data is complete and correct.
+"""
 
 import json
 from pathlib import Path

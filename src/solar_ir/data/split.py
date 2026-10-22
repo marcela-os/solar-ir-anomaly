@@ -1,3 +1,5 @@
+"""Stratified train/val/test splits with hashes recorded for reproducibility."""
+
 import hashlib
 import json
 from pathlib import Path

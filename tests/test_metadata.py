@@ -1,3 +1,5 @@
+"""Tests for metadata validation."""
+
 import string
 
 import pandas as pd

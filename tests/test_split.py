@@ -1,3 +1,4 @@
+"""Tests for the stratified train/val/test split."""
 
 import pandas as pd
 import pytest
@@ -6,6 +7,7 @@ from solar_ir.data.split import make_splits
 
 
 def make_fake_df():
+    """Build a fake metadata table with 200 rows and two balanced classes."""
     d = {
         "image_id": list(range(200)),
         "filepath": [f"fake/{i}.jpg" for i in range(200)],
@@ -14,6 +16,7 @@ def make_fake_df():
     return pd.DataFrame(data=d)
 
 def test_no_overlap():
+    """No image_id appears in more than one split."""
     df = make_fake_df()
     train, val, test = make_splits(df)
     train_ids = set(train["image_id"])
@@ -27,6 +30,7 @@ def test_no_overlap():
     assert val_and_test == set()
 
 def test_each_class_in_each_split():
+    """Every class is present in every split."""
     df = make_fake_df()
     train, val, test = make_splits(df)
     train_label = set(train["label"])
@@ -37,6 +41,7 @@ def test_each_class_in_each_split():
     assert test_label == {"a", "b"}
 
 def test_proportions():
+    """Split sizes are close to 70/15/15."""
     df = make_fake_df()
     train, val, test = make_splits(df)
     assert len(train) / 200 == pytest.approx(0.70, abs=0.02)
@@ -44,10 +49,10 @@ def test_proportions():
     assert len(test) / 200 == pytest.approx(0.15, abs=0.02)
 
 def test_same_seed_same_split():
+    """The same seed produces identical splits."""
     df = make_fake_df()
     train, val, test = make_splits(df)
     train_copy, val_copy, test_copy = make_splits(df)
     assert train.equals(train_copy)
     assert val.equals(val_copy)
     assert test.equals(test_copy)
-
