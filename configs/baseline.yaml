@@ -1,0 +1,10 @@
+model_name: resnet18
+img_size: [160, 96]
+batch_size: 64
+lr: 0.0003 # (learning rate)
+epochs: 20
+patience: 3 # (early stopping)
+seed: 42
+use_class_weights: true
+splits_dir: data/splits
+out_dir: models
