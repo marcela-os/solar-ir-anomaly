@@ -10,7 +10,7 @@ from pathlib import Path
 import pandas as pd
 
 
-def load_metadata(raw_dir):
+def load_metadata(raw_dir: str | Path) -> pd.DataFrame:
     """Load the metadata JSON and return it as a DataFrame."""
     raw_dir = Path(raw_dir)
     with open(raw_dir / "module_metadata.json") as f:
@@ -25,7 +25,7 @@ def load_metadata(raw_dir):
     df["filepath"] = df["filepath"].map(lambda p: str(raw_dir / p))
     return df
 
-def validate_metadata(df):
+def validate_metadata(df: pd.DataFrame) -> None:
     """Check that the metadata is complete and correct."""
     empty_labels = df["label"].isna().sum() + (df["label"] == "").sum()
     if empty_labels > 0:

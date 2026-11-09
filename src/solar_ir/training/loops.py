@@ -1,9 +1,17 @@
 """Training and validation loops for one pass over a DataLoader."""
 import torch
 from sklearn.metrics import f1_score
+from torch import nn
+from torch.utils.data import DataLoader
 
 
-def train_one_epoch(model, loader, loss_fn, optimizer, device):
+def train_one_epoch(
+    model: nn.Module,
+    loader: DataLoader,
+    loss_fn: nn.Module,
+    optimizer: torch.optim.Optimizer,
+    device: torch.device,
+) -> tuple[float, float]:
     """Train the model for one epoch and return the mean loss and accuracy."""
     model.train()
     total_loss = 0.0
@@ -28,7 +36,12 @@ def train_one_epoch(model, loader, loss_fn, optimizer, device):
 
     return total_loss / total, correct / total
 
-def validate(model, loader, loss_fn, device):
+def validate(
+    model: nn.Module,
+    loader: DataLoader,
+    loss_fn: nn.Module,
+    device: torch.device,
+) -> tuple[float, float, list[int]]:
     """Evaluate the model without training and return the mean loss, macro-F1 and predictions."""
     model.eval()
     total_loss = 0.0

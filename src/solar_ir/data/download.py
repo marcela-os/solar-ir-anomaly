@@ -13,7 +13,7 @@ from pathlib import Path
 
 DATASET_URL = "https://raw.githubusercontent.com/RaptorMaps/InfraredSolarModules/master/2020-02-14_InfraredSolarModules.zip"
 
-def download_dataset(dest_dir):
+def download_dataset(dest_dir: str | Path) -> Path:
     """Download and unpack data to dest_dir."""
     dest_dir = Path(dest_dir)
     if (dest_dir / "images").exists() and (dest_dir / "module_metadata.json").exists():

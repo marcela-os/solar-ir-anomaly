@@ -2,7 +2,7 @@
 from torchvision import transforms
 
 
-def build_transforms(img_size, train):
+def build_transforms(img_size: list[int], train: bool) -> transforms.Compose:
     """Build the image transform pipeline and add augmentations when train is True."""
     common = [
         transforms.Grayscale(num_output_channels=3),

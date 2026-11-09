@@ -1,6 +1,8 @@
 """Training configuration: YAML loading, seeding and device selection."""
 
 import random
+from pathlib import Path
+from typing import Any
 
 import numpy as np
 import torch
@@ -20,7 +22,7 @@ REQUIRED_KEYS = [
 ]
 
 
-def load_config(path):
+def load_config(path: str | Path) -> dict[str, Any]:
     """Load the YAML config and check that all required keys are present."""
     with open(path) as f:
         config = yaml.safe_load(f)
@@ -29,13 +31,13 @@ def load_config(path):
                 raise ValueError(f"Missing required key {key}")
         return config
 
-def set_seed(seed):
+def set_seed(seed: int) -> None:
     """Set the seed for random, numpy and torch to make runs repeatable."""
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
 
-def get_device():
+def get_device() -> torch.device:
     """Return the best available device: mps, cuda or cpu."""
     if torch.backends.mps.is_available():
         return torch.device("mps")

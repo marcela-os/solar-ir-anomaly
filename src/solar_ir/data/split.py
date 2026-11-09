@@ -4,10 +4,16 @@ import hashlib
 import json
 from pathlib import Path
 
+import pandas as pd
 from sklearn.model_selection import train_test_split
 
 
-def make_splits(df, val_size=0.15, test_size=0.15, seed=42):
+def make_splits(
+    df: pd.DataFrame,
+    val_size: float = 0.15,
+    test_size: float = 0.15,
+    seed: int = 42,
+) -> tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame]:
     """Split the metadata table into stratified train/val/test sets.
 
     Stratifies by the `label` column so each split keeps the class
@@ -22,7 +28,13 @@ def make_splits(df, val_size=0.15, test_size=0.15, seed=42):
 
     return train, val, test
 
-def save_splits(train, val, test, out_dir, seed):
+def save_splits(
+    train: pd.DataFrame,
+    val: pd.DataFrame,
+    test: pd.DataFrame,
+    out_dir: str | Path,
+    seed: int,
+) -> None:
     """Write the three splits as CSV files plus a split_info.json.
 
     The JSON records the seed, row counts per split, per-class counts
