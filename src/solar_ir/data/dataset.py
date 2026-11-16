@@ -12,9 +12,9 @@ from torchvision import transforms
 def build_class_mapping(labels: pd.Series) -> dict[str, int]:
     """Map each class name to an integer index in alphabetical order."""
     unique_labels = labels.unique()
-    unique_labels = sorted(unique_labels)
+    sorted_labels = sorted(unique_labels)
     class_to_idx = {}
-    for number, label in enumerate(unique_labels):
+    for number, label in enumerate(sorted_labels):
         class_to_idx[label] = number
     return class_to_idx
 
