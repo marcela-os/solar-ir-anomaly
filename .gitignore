@@ -224,6 +224,7 @@ __marimo__/
 /data/
 /models/
 /mlruns/
+/mlflow.db
 /.idea/
 
 # macOS
